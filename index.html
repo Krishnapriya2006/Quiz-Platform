@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Programming Quiz Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">Q</div>
+        <div class="brand-text">
+          <h1>CodeQuiz Arena</h1>
+          <span>Master C, C++, Java, Python, JS & core CS</span>
+        </div>
+      </div>
+      <span class="tag">
+        <span class="tag-dot"></span>
+        Practice • Revise • Crack placements
+      </span>
+    </header>
+
+    <div class="divider"></div>
+
+   <section id="home-screen" class="screen active">
+
+  <div class="home-layout">
+
+    <div class="home-left">
+      <h2 class="home-title">Sharpen your coding brain daily 🧠</h2>
+
+      <p class="home-sub">
+        Practice topic-wise MCQs in programming & computer science.
+        Perfect for Zoho, TCS, Infosys, Wipro & all product-based placements.
+      </p>
+
+     
+      <div class="home-highlights">
+        <div class="home-highlight">📚 Multiple Languages & CS Topics</div>
+        <div class="home-highlight">🎚 Easy, Medium & Hard Levels</div>
+        <div class="home-highlight">⏱ Timer Based MCQs</div>
+        <div class="home-highlight">📊 Auto Progress Tracking</div>
+      </div>
+
+     
+      <button id="start-btn" class="btn btn-primary">
+        🚀 Start Practicing
+      </button>
+
+      
+      <div class="extra-section">
+        <h3 class="extra-title">Why CodeQuiz Arena? 🔥</h3>
+        <ul class="extra-list">
+          <li>➤ Real interview-style MCQs</li>
+          <li>➤ Clean UI with fast navigation</li>
+          <li>➤ Learn by mistakes with instant feedback</li>
+          <li>➤ Best way to prepare for coding rounds</li>
+        </ul>
+      </div>
+
+    </div>
+
+   
+    <div class="home-right">
+      <div class="home-card">
+        <div class="home-card-title">How it works</div>
+        <ul>
+          <li>Choose a topic (Java, C, Python, SQL, DSA, etc.)</li>
+          <li>Select difficulty: Easy / Medium / Hard</li>
+          <li>Answer before the timer ends!</li>
+          <li>See accuracy, best score & total attempts</li>
+        </ul>
+
+      
+        <div class="pop-topics" style="margin-top:12px;">
+          <h4 style="color:#e5e7eb; margin-bottom:5px;">🔥 Popular Today</h4>
+          <span class="badge">Java OOPS</span>
+          <span class="badge">DSA Medium</span>
+          <span class="badge">SQL Joins</span>
+          <span class="badge">C Pointers</span>
+        </div>
+
+       
+        <div class="daily" style="margin-top:16px;">
+          <h4 style="color:#e5e7eb;">💡 Daily Challenge Tip</h4>
+          <p style="font-size:12px; color:#9ca3af;">
+            Try solving 10 mixed questions daily to boost accuracy and speed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+ 
+    <section id="language-screen" class="screen">
+        <button id="back-home-btn" class="btn btn-ghost" style="margin-bottom:10px;">
+  ← Back to Home
+</button>
+      <h2 style="font-size:16px; margin-bottom:4px;">Choose a topic / language</h2>
+      <p style="font-size:12px; color:#9ca3af;">
+        Pick a language or CS topic. You’ll select difficulty next.
+      </p>
+
+      <div id="language-grid" class="language-grid" style="margin-top:14px;">
+        
+      </div>
+    </section>
+
+  
+    <section id="difficulty-screen" class="screen">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <h2 style="font-size:16px; margin-bottom:4px;">
+            Choose difficulty for <span id="difficulty-language-name"></span>
+          </h2>
+          <p style="font-size:12px; color:#9ca3af;">
+            Start with Easy to warm up, then move to Medium and Hard.
+          </p>
+        </div>
+        <button id="back-language-btn" class="btn btn-ghost">← Back</button>
+      </div>
+
+      <div id="difficulty-grid" class="language-grid" style="margin-top:14px;">
+       
+      </div>
+    </section>
+
+    
+    <section id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <div class="quiz-header-left">
+          <div class="pill">
+            Topic:
+            <strong id="quiz-language-name">Java</strong>
+          </div>
+          <div class="quiz-meta">
+            <span id="question-counter">Question 1 / 5</span>
+            <span class="dot"></span>
+            <span id="difficulty-label">Difficulty: Easy</span>
+          </div>
+        </div>
+        <div class="quiz-header-right">
+          <span class="score-pill">Score: <span id="score-display">0</span></span>
+          <span class="timer-pill" id="timer">⏱ 20s</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrapper">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-title" id="question-text">
+          
+        </div>
+        <div class="question-sub">
+          Select the best option below.
+        </div>
+
+        <div id="options-container" class="options">
+          
+        </div>
+      </div>
+
+      <div class="quiz-footer">
+        <div class="hint" id="hint-text">
+          Tip: Read the full question carefully before answering.
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="quit-btn" class="btn btn-ghost">Quit</button>
+          <button id="next-btn" class="btn btn-primary" disabled>
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="result-screen" class="screen">
+      <div class="result-card">
+        <div class="result-title" id="result-title">Great job! 🎉</div>
+        <div class="result-score" id="result-score">4 / 5</div>
+        <div class="result-sub" id="result-message">
+          You’re getting strong with Java basics. Keep practising daily.
+        </div>
+        <div class="result-badges">
+          <span class="badge" id="badge-accuracy">Accuracy: 80%</span>
+          <span class="badge" id="badge-language">Topic: Java • Easy</span>
+          <span class="badge" id="badge-attempts">Attempts: 1</span>
+          <span class="badge" id="badge-best">Best: 4 / 5 (80%)</span>
+        </div>
+        <div class="result-actions">
+          <button id="play-again-btn" class="btn btn-primary">
+            Retry Same Quiz
+          </button>
+          <button id="change-language-btn" class="btn btn-ghost">
+            Choose Another Topic
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+ 
+  <script src="script.js"></script>
+</body>
+</html>
